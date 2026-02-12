@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satyam Refinery - Precision Silver Refining</title>
+    
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Font 'Inter' --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles (from style.css) -->
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Custom text selection color */
+        ::selection {
+            background-color: #6366f1; /* indigo-500 */
+            color: #ffffff;
+        }
+
+        /* Styles for Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in-up {
+            transform: translateY(20px);
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top button styles */
+        #back-to-top {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        /* FAQ Accordion Styles */
+        details > summary {
+            list-style: none; /* Remove default triangle */
+        }
+        details > summary::-webkit-details-marker {
+            display: none; /* Remove default triangle for Safari */
+        }
+        details > summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 500;
+            transition: transform 0.2s ease-in-out;
+        }
+        details[open] > summary::after {
+            content: '−'; /* Use a minus sign when open */
+            transform: rotate(180deg);
+        }
+        details[open] > summary {
+            color: #6366f1; /* indigo-500 */
+        }
+
+        /* Star Rating Styles */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 2rem;
+            color: #cbd5e1; /* slate-300 */
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-rating input[type="radio"]:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #6366f1; /* indigo-500 */
+        }
+
+        /* Image Modal (Lightbox) Styles */
+        #image-modal {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #modal-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            transition: transform 0.3s ease-out;
+        }
+
+        /* Ken Burns Animation for Hero Background */
+        @keyframes kenburns {
+            0% {
+                transform: scale(1.1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.2) translate(-4%, -2%);
+            }
+            100% {
+                transform: scale(1.1) translate(0, 0);
+            }
+        }
+        .hero-bg-animate {
+            animation: kenburns 30s ease-in-out infinite;
+        }
+
+        /* Pulse animation for CTA */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0px rgba(99, 102, 241, 0.4);
+            }
+            50% {
+                opacity: .9;
+                box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+            }
+        }
+        .cta-button-pulse {
+            animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+    
+    <!-- Tailwind Theme Customization (from tailwind.config.js) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': {
+                            '50': '#eef2ff',
+                            '100': '#e0e7ff',
+                            '200': '#c7d2fe',
+                            '300': '#a5b4fc',
+                            '400': '#818cf8',
+                            '500': '#6366f1', // indigo-500
+                            '600': '#4f46e5', // indigo-600
+                            '700': '#4338ca',
+                            '800': '#3730a3',
+                            '900': '#312e81',
+                            '950': '#1e1b4b'
+                        },
+                        'dark': '#111827', // gray-900
+                        'light': '#f1f5f9'  // slate-100
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-700 antialiased">
+
+    <!-- 
+      ========================================
+      Header & Navigation
+      ========================================
+    --><header id="navbar" class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <!-- Logo --><a href="#home" class="text-3xl font-extrabold text-dark">
+                Satyam <span class="text-primary-600">Refinery</span>
+            </a>
+            
+            <!-- Desktop Nav Links --><div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <a href="#home" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">Home</a>
+                <a href="#owner" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">About</a>
+                <a href="#features" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">Features</a>
+                <a href="#process" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">Process</a>
+                <a href="#we-accept" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">Galleries</a>
+                <a href="#feedback" class="text-slate-600 hover:text-primary-600 font-medium transition-colors">Feedback</a>
+                
+                <!-- CTA Button --><a href="#contact" class="bg-primary-600 text-white px-5 py-2.5 rounded-lg font-semibold shadow-sm hover:bg-primary-700 transition-colors">
+                    Get In Touch
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button (Hamburger) --><div class="md:hidden">
+                <button id="mobile-menu-button" class="text-dark" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu --><div id="mobile-menu" class="md:hidden hidden bg-white shadow-xl absolute top-20 left-0 right-0 z-40">
+            <div class="flex flex-col space-y-4 p-5">
+                <a href="#home" class="mobile-nav-link text-slate-700 hover:text-primary-600 font-medium text-lg">Home</a>
+                <a href="#owner" class="mobile-nav-link text-slate-700 hover:text-primary-600 font-medium text-lg">About</a>
+                <a href="#features" class="mobile-nav-link text-slate-700 hover:text-primary-600 font-medium text-lg">Features</a>
+                <a href="#process" class="mobile-nav-link text-slate-700 hover:text-primary-600 font-medium text-lg">Process</a>
+                <a href="#we-accept" class="mobile-nav-link text-slate-700 hover:text-primary-600 font-medium text-lg">Galleries</a>
+                <a href="#feedback" class="mobile-nav-link text-slate-700 hover:text-primary-600 font-medium text-lg">Feedback</a>
+                <a href="#contact" class="bg-primary-600 text-white text-center px-5 py-3 rounded-lg font-semibold shadow-sm hover:bg-primary-700 transition-colors">
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 
+          ========================================
+          Hero Section
+          ========================================
+        --><section id="home" class="relative h-[80vh] min-h-[600px] flex items-center justify-center text-white overflow-hidden">
+            
+            <!-- Hero Image --><img 
+                src="BG2.jpeg" 
+                alt="Molten silver refining"
+                class="absolute inset-0 w-full h-full object-cover z-0 hero-bg-animate"
+                onerror="this.src='https://images.unsplash.com/photo-1617196084223-b6c1f10d0d61?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'"
+            >
+            
+            <!-- Gradient Overlay --><div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/60 to-transparent z-1"></div>
+            
+            <!-- Content --><div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center animate-on-scroll fade-in-up">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold my-4 leading-tight">
+                        Satyam Refinery
+                        <span class="block text-3xl sm:text-5xl lg:text-6xl text-primary-400 mt-2">Expert Silver Melting Since 1998</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-200 mb-10 max-w-2xl mx-auto">
+                        Professional silver melting services for vendors. Bring us your silver scrap, bangles, and sili — we melt and return it in your required form.
+                    </p>
+                    
+                    <!-- CTA Buttons --><div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                        <a href="#features" class="cta-button-pulse bg-primary-500 text-white px-8 py-3.5 rounded-lg font-semibold text-lg shadow-lg hover:bg-primary-600 transition-colors w-full sm:w-auto">
+                            Our Features
+                        </a>
+                        <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold text-lg shadow-lg hover:bg-white hover:text-dark transition-colors w-full sm:w-auto">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats Bar --><div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 text-white">
+                    <div class="text-center">
+                        <span class="block text-3xl lg:text-4xl font-bold">25+</span>
+                        <span class="block text-sm lg:text-base text-slate-200">Years Experience</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-3xl lg:text-4xl font-bold">99.9%</span>
+                        <span class="block text-sm lg:text-base text-slate-200">Guaranteed Purity</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-3xl lg:text-4xl font-bold">B.Com</span>
+                        <span class="block text-sm lg:text-base text-slate-200">Qualified Expert</span>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- 
+          ========================================
+          About the Owner Section
+          ========================================
+        --><section id="owner" class="py-20 lg:py-28 bg-white overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Owner Image Placeholder -->
+                    <div class="animate-on-scroll fade-in-up" style="transition-delay: 0.1s;">
+                        <img id="owner-image-preview" 
+                             src="Owner.jpg" 
+                             alt="Sanjay Maratha, Owner of Satyam Refinery" 
+                             class="rounded-2xl shadow-xl w-full h-[500px] object-cover">
+                    </div>
+                    
+                    <!-- Owner Details --><div class="animate-on-scroll fade-in-up" style="transition-delay: 0.2s;">
+                        <span class="text-primary-600 font-semibold uppercase tracking-wider">Meet The Founder</span>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-dark my-4">SanjayBhai Maratha</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">25+ Years of Experience</h3>
+                                    <p class="text-slate-600">
+                                        With over 25 years in silver refining, Sanjay leads Satyam Refinery with an unmatched passion for purity and precision. His expertise is the foundation of our trusted reputation.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="users" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">Skilled & Experienced Team</h3>
+                                    <p class="text-slate-600">
+                                        Sanjay is backed by a dedicated team of highly skilled workers who share his commitment to quality, ensuring every batch is processed with meticulous care.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="gem" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">Bangle Specialist</h3>
+                                    <p class="text-slate-600">
+                                        Sanjay also has a deep expertise in crafting silver bangles , turning pure silver into beautiful, wearable art for our clients.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          Features / "Why Choose Us" Section
+          ========================================
+        --><section id="features" class="py-20 lg:py-28 bg-light overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll fade-in-up">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark mb-4">Service You Can Trust</h2>
+                    <p class="text-lg text-slate-600">
+                        We built our reputation on transparency, precision, and unparalleled customer service.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 --><div class="bg-white p-8 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-105 border-4 border-transparent hover:border-primary-500 animate-on-scroll fade-in-up" style="transition-delay: 0.1s;">
+                        <div class="w-16 h-16 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="hourglass" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-dark mb-3">Fast Turnaround</h3>
+                        <p class="text-slate-600">We melt your silver and return it in the exact shape you require — quickly and precisely</p>
+                    </div>
+                    <!-- Feature 2 --><div class="bg-white p-8 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-105 border-4 border-transparent hover:border-primary-500 animate-on-scroll fade-in-up" style="transition-delay: 0.2s;">
+                        <div class="w-16 h-16 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="gem" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-dark mb-3">Guaranteed Purity</h3>
+                        <p class="text-slate-600">Our advanced process ensures 99.9% purity, certified and verified for your peace of mind.</p>
+                    </div>
+                    <!-- Feature 3 --><div class="bg-white p-8 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:scale-105 border-4 border-transparent hover:border-primary-500 animate-on-scroll fade-in-up" style="transition-delay: 0.3s;">
+                        <div class="w-16 h-16 bg-primary-100 text-primary-600 rounded-xl flex items-center justify-center mb-6">
+                            <i data-lucide="minimize-2" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-dark mb-3">Minimal Wastage</h3>
+                        <p class="text-slate-600">Our state-of-the-art furnaces and expert handling mean minimal loss, maximizing your return.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          Refining Process Section
+          ========================================
+        --><section id="process" class="py-20 lg:py-28 bg-white overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll fade-in-up">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark mb-4">Our 5-Step Refining Process</h2>
+                    <p class="text-lg text-slate-600">
+                        A transparent, time-tested method that guarantees purity and precision at every step.
+                    </p>
+                </div>
+                
+                <!-- Process Steps --><div class="relative grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+                    
+                    <!-- Dotted line for desktop --><div class="hidden lg:block absolute top-10 left-0 right-0 h-1 border-t-2 border-dashed border-slate-300"></div>
+                    
+                    <!-- Step 1 --><div class="relative text-center md:text-left animate-on-scroll fade-in-up" style="transition-delay: 0.1s;">
+                        <div class="relative z-10 w-20 h-20 mx-auto md:mx-0 bg-primary-600 text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-lg shadow-primary-500/30 transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:shadow-primary-500/50">1</div>
+                        <h3 class="text-2xl font-semibold text-dark mt-6 mb-2">Collection</h3>
+                        <p class="text-slate-600">You bring us your silver scrap in any form—rings, bangles, sili, or industrial material.</p>
+                    </div>
+                    
+                    <!-- Step 2 --><div class="relative text-center md:text-left animate-on-scroll fade-in-up" style="transition-delay: 0.2s;">
+                        <div class="relative z-10 w-20 h-20 mx-auto md:mx-0 bg-primary-600 text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-lg shadow-primary-500/30 transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:shadow-primary-500/50">2</div>
+                        <h3 class="text-2xl font-semibold text-dark mt-6 mb-2">Melting</h3>
+                        <p class="text-slate-600">Your silver is carefully melted in our high-temperature furnace under controlled conditions.</p>
+                    </div>
+                    
+                    <!-- Step 3 --><div class="relative text-center md:text-left animate-on-scroll fade-in-up" style="transition-delay: 0.3s;">
+                        <div class="relative z-10 w-20 h-20 mx-auto md:mx-0 bg-primary-600 text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-lg shadow-primary-500/30 transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:shadow-primary-500/50">3</div>
+                        <h3 class="text-2xl font-semibold text-dark mt-6 mb-2">Purification</h3>
+                        <p class="text-slate-600">We use advanced refining techniques to remove all impurities, achieving 99.9% purity.</p>
+                    </div>
+                    
+                    <!-- Step 4 --><div class="relative text-center md:text-left animate-on-scroll fade-in-up" style="transition-delay: 0.4s;">
+                        <div class="relative z-10 w-20 h-20 mx-auto md:mx-0 bg-primary-600 text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-lg shadow-primary-500/30 transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:shadow-primary-500/50">4</div>
+                        <h3 class="text-2xl font-semibold text-dark mt-6 mb-2">Casting</h3>
+                        <p class="text-slate-600">The pure silver is cast into standardized cubes, bars, or any custom shape you require.</p>
+                    </div>
+                    
+                    <!-- Step 5 --><div class="relative text-center md:text-left animate-on-scroll fade-in-up" style="transition-delay: 0.5s;">
+                        <div class="relative z-10 w-20 h-20 mx-auto md:mx-0 bg-primary-600 text-white rounded-full flex items-center justify-center text-3xl font-bold shadow-lg shadow-primary-500/30 transition-all duration-300 hover:shadow-2xl hover:scale-110 hover:shadow-primary-500/50">5</div>
+                        <h3 class="text-2xl font-semibold text-dark mt-6 mb-2">Return</h3>
+                        <p class="text-slate-600">Your certified, pure silver is securely packaged and returned to you, ready for use.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          "What We Accept" Gallery Section
+          ========================================
+        --><section id="we-accept" class="py-20 lg:py-28 bg-light overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll fade-in-up">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark mb-4">What We Accept</h2>
+                    <p class="text-lg text-slate-600">
+                        We refine all forms of silver scrap, jewelry, and industrial materials. Click any image to enlarge.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    
+                    <!-- Gallery Item 1 --><div class="gallery-item relative aspect-square rounded-2xl shadow-lg overflow-hidden group animate-on-scroll fade-in-up cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl" style="transition-delay: 0.1s;">
+                        <img src="Image4.jpg" alt="Raw silver scrap material" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300"></div>
+                        <h3 class="absolute bottom-6 left-6 text-white text-xl font-bold">Raw Silver Scrap</h3>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="eye" class="w-12 h-12 text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 --><div class="gallery-item relative aspect-square rounded-2xl shadow-lg overflow-hidden group animate-on-scroll fade-in-up cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl" style="transition-delay: 0.2s;">
+                        <img src="image7.jpg" alt="Old silver bangles for melting" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300"></div>
+                        <h3 class="absolute bottom-6 left-6 text-white text-xl font-bold">Copper</h3>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="eye" class="w-12 h-12 text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 --><div class="gallery-item relative aspect-square rounded-2xl shadow-lg overflow-hidden group animate-on-scroll fade-in-up cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl" style="transition-delay: 0.3s;">
+                        <img src="image5.jpg" alt="Silver sili material" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300"></div>
+                        <h3 class="absolute bottom-6 left-6 text-white text-xl font-bold">Silver 'Sili'</h3>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="eye" class="w-12 h-12 text-white/80"></i>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          "Our Creations" Gallery Section
+          ========================================
+        --><section id="our-creations" class="py-20 lg:py-28 bg-white overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 animate-on-scroll fade-in-up">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-dark mb-4">Our Creations</h2>
+                    <p class="text-lg text-slate-600">
+                        From pure silver, we also craft beautiful bangles For Little Girls and Women.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    
+                    <!-- Gallery Item 1 --><div class="gallery-item relative aspect-square rounded-2xl shadow-lg overflow-hidden group animate-on-scroll fade-in-up cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl" style="transition-delay: 0.1s;">
+                        <img src="Img1.jpg" alt="Finished Silver Bangles" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300"></div>
+                        <h3 class="absolute bottom-6 left-6 text-white text-xl font-bold"> Silver Bangles Design 1</h3>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="eye" class="w-12 h-12 text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 --><div class="gallery-item relative aspect-square rounded-2xl shadow-lg overflow-hidden group animate-on-scroll fade-in-up cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl" style="transition-delay: 0.2s;">
+                        <img src="Image2.jpg" alt="Pure 99.9% Silver Bars" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300"></div>
+                        <h3 class="absolute bottom-6 left-6 text-white text-xl font-bold">Design 2</h3>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="eye" class="w-12 h-12 text-white/80"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 --><div class="gallery-item relative aspect-square rounded-2xl shadow-lg overflow-hidden group animate-on-scroll fade-in-up cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-2xl" style="transition-delay: 0.3s;">
+                        <img src="Image3.jpg" alt="Silver melting process" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent transition-opacity duration-300"></div>
+                        <h3 class="absolute bottom-6 left-6 text-white text-xl font-bold">Design 3</h3>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i data-lucide="eye" class="w-12 h-12 text-white/80"></i>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          Feedback Section
+          ========================================
+        --><section id="feedback" class="py-20 lg:py-28 bg-light overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Feedback Form --><div class="bg-white p-8 lg:p-12 rounded-2xl shadow-lg mb-16 animate-on-scroll fade-in-up">
+                        <h3 class="text-3xl font-bold text-dark mb-6">Leave a Review</h3>
+                        <form id="feedback-form" class="space-y-6">
+                            <div>
+                                <label for="feedback-name" class="block text-sm font-semibold text-slate-700 mb-2">Your Name *</label>
+                                <input type="text" id="feedback-name" name="name" required class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Your Rating *</label>
+                                <div class="star-rating">
+                                    <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
+                                    <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+                                    <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+                                    <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+                                    <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="feedback-message" class="block text-sm font-semibold text-slate-700 mb-2">Your Feedback *</label>
+                                <textarea id="feedback-message" name="message" rows="4" required class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" id="feedback-submit-button" class="w-full flex items-center justify-center gap-2 bg-primary-600 text-white px-6 py-4 rounded-lg font-semibold text-lg shadow-lg hover:bg-primary-700 transition-colors disabled:bg-slate-400" disabled>
+                                    Loading...
+                                </button>
+                            </div>
+                            <div id="feedback-form-status" class="text-center font-medium"></div>
+                        </form>
+                    </div>
+
+                    <!-- Feedback Display --><div class="animate-on-scroll fade-in-up" style="transition-delay: 0.2s;">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-dark mb-12 text-center">What Our Customers Say</h2>
+                        
+                        <!-- NEW: Wrapper for horizontal scrolling -->
+                        <div class="w-full overflow-x-auto pb-4">
+                            <!-- MODIFIED: Changed to a non-wrapping flex container -->
+                            <div id="feedback-list" class="flex flex-nowrap gap-6">
+                                <!-- Feedback items will be dynamically inserted here by JavaScript -->
+                                <p id="feedback-loading" class="text-center text-slate-500 w-full">Loading feedback...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 
+          ========================================
+          Contact Section
+          ========================================
+        --><section id="contact" class="py-20 lg:py-28 bg-white overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16">
+                    
+                    <!-- Contact Info --><div class="animate-on-scroll fade-in-up" style="transition-delay: 0.1s;">
+                        <h2 class="text-4xl lg:text-5xl font-bold text-dark mb-4">Get In Touch</h2>
+                        <p class="text-lg text-slate-600 mb-8">
+                            Ready to refine? Call, message, or visit us. We're ready to partner with you.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">Call Us</h3>
+                                    <a href="tel:+919426979892" class="text-slate-600 hover:text-primary-600 transition-colors">+91 9426979892</a>
+                                </div>
+                            </div>
+                            <!-- WhatsApp Link --><div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-green-500/10 text-green-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">WhatsApp Us</h3>
+                                    <a href="https://wa.me/919426979892?text=Hello%20Satyam%20Refinery,%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-primary-600 transition-colors">+91 9426979892</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">Email Us</h3>
+                                    <a href="mailto:satyamrefinery1786@gmail.com" class="text-slate-600 hover:text-primary-600 transition-colors">satyamrefinery1786@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 text-primary-600 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-dark">Visit Us</h3>
+                                    <p class="text-slate-600">Rajkot,Gujarat India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form --><div class="bg-white p-8 lg:p-12 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="transition-delay: 0.2s;">
+                        <h3 class="text-3xl font-bold text-dark mb-6">Send Us a Message</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">Full Name *</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                            <div>
+                                <label for="mobile" class="block text-sm font-semibold text-slate-700 mb-2">Mobile Number *</label>
+                                <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                            </div>
+                            <div>
+                                <label for="requirement" class="block text-sm font-semibold text-slate-700 mb-2">Your Requirement *</label>
+                                <textarea id="requirement" name="requirement" rows="4" required class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full flex items-center justify-center gap-2 bg-green-600 text-white px-6 py-4 rounded-lg font-semibold text-lg shadow-lg hover:bg-green-700 transition-colors">
+                                    <i data-lucide="whatsapp" class="w-5 h-5"></i>
+                                    Send on WhatsApp
+                                </button>
+                            </div>
+                             <div id="contact-form-status" class="text-center font-medium"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          CTA Banner Section
+          ========================================
+        --><section id="cta-banner" class="relative py-20 lg:py-24 bg-dark text-white overflow-hidden">
+            <!-- Background Image -->
+            <img 
+                src="BG3.jpeg" 
+                alt="Molten silver refining"
+                class="absolute inset-0 w-full h-full object-cover z-0 opacity-30"
+                onerror="this.src='https://placehold.co/1920x1080/111827/f59e0b?text=Hero+Image+Missing'"
+            >
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-slate-900/70 z-1"></div>
+
+            <!-- Content -->
+            <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 text-center animate-on-scroll fade-in-up">
+                <div class="max-w-2xl mx-auto">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6">
+                        Ready to Refine Your Silver?
+                    </h2>
+                    <p class="text-lg sm:text-xl text-slate-200 mb-10 max-w-xl mx-auto">
+                        Get the best purity, fastest turnaround, and most trusted service in the market. Contact us today for a quote.
+                    </p>
+                    <a href="#contact" class="bg-primary-500 text-white px-8 py-3.5 rounded-lg font-semibold text-lg shadow-lg hover:bg-primary-600 transition-colors w-full sm:w-auto">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+      ========================================
+      Footer
+      ========================================
+    --><footer class="bg-slate-900 text-slate-400 py-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-12">
+                <!-- Column 1: Logo & About --><div class="lg:col-span-2">
+                    <a href="#home" class="text-3xl font-extrabold text-white mb-4 block">
+                        Satyam <span class="text-primary-500">Refinery</span>
+                    </a>
+                    <p class="max-w-md pr-4">Precision silver melting services since 1998. We are dedicated to purity, transparency, and building lasting partnerships with our vendors.</p>
+                </div>
+                
+                <!-- Column 2: Quick Links --><div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#owner" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">About</a></li>
+                        <li><a href="#features" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">Features</a></li>
+                        <li><a href="#process" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">Our Process</a></li>
+                        <li><a href="#we-accept" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">Galleries</a></li>
+                        <li><a href="#feedback" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Contact --><div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Contact Us</h4>
+                    <ul class="space-y-2">
+                        <li><a href="tel:+919426979892" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">+91 9426979892</a></li>
+                        <li><a href="mailto:satyamrefinery1786@gmail.com" class="block hover:text-primary-500 hover:translate-x-1 transition-all duration-200">satyamrefinery1786@gmail.com</a></li>
+                        <li><p>Rajkot,Gujarat, India</p></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Copyright Bar --><div class="mt-12 pt-8 border-t border-slate-700 text-center text-sm">
+                <p>&copy; 2025 Satyam Refinery. All rights reserved. Designed with ❤️.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 
+      ========================================
+      Back to Top Button
+      ========================================
+    --><a href="#home" id="back-to-top" class="fixed bottom-8 right-8 bg-primary-600 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-700 transition-all opacity-0 invisible z-40">
+        <i data-lucide="arrow-up" class="w-6 h-6"></i>
+    </a>
+    
+    <!-- 
+      ========================================
+      Image Modal (Lightbox)
+      ========================================
+    --><div id="image-modal" class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 invisible hidden">
+        <!-- Modal Overlay (for closing) --><div id="modal-overlay" class="absolute inset-0"></div>
+        
+        <!-- Modal Content --><div class="relative z-10">
+            <img id="modal-img" src="https://placehold.co/600x600" alt="Enlarged gallery view" class="rounded-lg shadow-2xl">
+        </div>
+        
+        <!-- Close Button --><button id="modal-close" class="absolute top-6 right-6 z-20 text-white/70 hover:text-white transition-colors" aria-label="Close image modal">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+    </div>
+
+    <!-- 
+      ========================================
+      JavaScript (from script.js)
+      ========================================
+    -->
+    
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    
+    <!-- Firebase SDK & Main Script -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // --- Firebase Configuration ---
+        // User's configuration is now hardcoded here
+        const firebaseConfig = {
+          apiKey: "AIzaSyBnfKJksgZJ40I01TzU0DkJkcvTvGdBorE",
+          authDomain: "satyam-refinery.firebaseapp.com",
+          projectId: "satyam-refinery",
+          storageBucket: "satyam-refinery.firebasestorage.app",
+          messagingSenderId: "196092724109",
+          appId: "1:196092724109:web:0f635f6659b1d2632133c4",
+          measurementId: "G-JR0TGQ4PMW"
+        };
+        
+        // We will use the appId from the config
+        const appId = firebaseConfig.appId;
+
+        let app, auth, db, userId;
+
+        // Initialize Firebase
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            setLogLevel('Debug');
+            console.log("Firebase initialized with hardcoded config.");
+        } catch (e) {
+            console.error("Error initializing Firebase:", e);
+        }
+
+        // --- Authentication ---
+        // 1. Set up the listener *first*.
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // This runs when auth state is confirmed
+                console.log("User is authenticated:", user.uid);
+                userId = user.uid;
+                // Now that we have a user, initialize the database parts
+                initializeFeedbackListener();
+                initializeFeedbackForm(); 
+            } else {
+                // User is not signed in.
+                console.log("User is not signed in. Button will remain 'Loading...'.");
+            }
+        });
+
+        // 2. *After* setting the listener, *try* to sign in.
+        (async () => {
+            try {
+                // We will ONLY use signInAnonymously as requested
+                await signInAnonymously(auth);
+                console.log("Attempted anonymous sign-in.");
+                // The onAuthStateChanged listener above will now fire with the new user.
+            } catch (error) {
+                console.error("Anonymous sign-in error:", error);
+                const feedbackStatus = document.getElementById('feedback-form-status');
+                showStatusMessage(feedbackStatus, "Error: Could not connect to feedback service.", true);
+            }
+        })();
+
+        // --- Form Status Helper ---
+        function showStatusMessage(element, message, isError = false) {
+            if (!element) return;
+            element.textContent = message;
+            element.className = isError 
+                ? 'text-center font-medium text-red-600' 
+                : 'text-center font-medium text-green-600';
+            setTimeout(() => {
+                if (element) element.textContent = '';
+            }, 3000);
+        }
+
+        // --- Contact Form Logic (Sends to WhatsApp) ---
+        function initializeContactForm() {
+            const contactForm = document.getElementById('contact-form');
+            if (!contactForm) return;
+            const contactStatus = document.getElementById('contact-form-status');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = contactForm.name.value;
+                const mobile = contactForm.mobile.value;
+                const requirement = contactForm.requirement.value;
+                
+                const whatsappNumber = "919426979892"; // Your WhatsApp number
+
+                const message = `Hello Satyam Refinery,
+I have a question.
+
+Name: ${name}
+Mobile: ${mobile}
+Requirement: ${requirement}
+`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                
+                window.open(whatsappURL, '_blank');
+                
+                showStatusMessage(contactStatus, "Redirecting to WhatsApp...");
+                contactForm.reset();
+            });
+        }
+        
+        // --- Feedback Form Logic (Saves to Firebase) ---
+        function initializeFeedbackForm() {
+            const feedbackForm = document.getElementById('feedback-form');
+            if (!feedbackForm) return;
+            const feedbackStatus = document.getElementById('feedback-form-status');
+            const submitButton = document.getElementById('feedback-submit-button');
+
+            feedbackForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!userId) {
+                    showStatusMessage(feedbackStatus, "Error: Not authenticated. Please wait.", true);
+                    return;
+                }
+                
+                const name = feedbackForm.name.value;
+                const message = feedbackForm.message.value;
+                const rating = feedbackForm.rating.value;
+
+                if (!rating) {
+                    showStatusMessage(feedbackStatus, "Please select a star rating.", true);
+                    return;
+                }
+                
+                console.log("Attempting to submit feedback...");
+
+                try {
+                    // This is the correct public path. It works automatically.
+                    const feedbackCol = collection(db, 'artifacts', appId, 'public', 'data', 'feedback');
+                    await addDoc(feedbackCol, {
+                        name: name,
+                        message: message,
+                        rating: parseInt(rating),
+                        createdAt: new Date() // Use Firebase's server timestamp
+                    });
+                    
+                    showStatusMessage(feedbackStatus, "Thank you for your feedback!");
+                    feedbackForm.reset();
+
+                } catch (error) {
+                    console.error("Error submitting feedback:", error);
+                    showStatusMessage(feedbackStatus, "Error submitting feedback. Please try again.", true);
+                }
+            });
+
+            // Enable the button and change text now that setup is complete
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit Feedback';
+            }
+        }
+
+        // --- Feedback Display Logic (Reads from Firebase) ---
+        function initializeFeedbackListener() {
+            if (!db) {
+                console.error("Firestore (db) is not initialized.");
+                return;
+            }
+            const feedbackList = document.getElementById('feedback-list');
+            const loadingIndicator = document.getElementById('feedback-loading');
+            
+            if (!feedbackList) return;
+
+            // This is the correct public path to read from.
+            const feedbackCol = collection(db, 'artifacts', appId, 'public', 'data', 'feedback');
+            const q = query(feedbackCol);
+
+            onSnapshot(q, (querySnapshot) => {
+                console.log("Received feedback snapshot.");
+                
+                if (loadingIndicator) loadingIndicator.remove();
+                
+                if (querySnapshot.empty) {
+                    if (feedbackList) feedbackList.innerHTML = '<p class="text-center text-slate-500 w-full">No feedback submitted yet. Be the first!</p>';
+                } else {
+                    if (feedbackList) feedbackList.innerHTML = '';
+                    
+                    const feedbackItems = querySnapshot.docs.map(doc => doc.data());
+
+                    // Sorts by date, newest first
+                    feedbackItems.sort((a, b) => {
+                        const dateA = a.createdAt ? a.createdAt.toDate() : new Date(0);
+                        const dateB = b.createdAt ? b.createdAt.toDate() : new Date(0);
+                        return dateB - dateA;
+                    });
+
+                    feedbackItems.forEach(feedback => {
+                        let stars = '';
+                        for (let i = 0; i < 5; i++) {
+                            stars += `<span class="${i < feedback.rating ? 'text-primary-500' : 'text-slate-300'}">★</span>`;
+                        }
+
+                        const card = document.createElement('div');
+                        // MODIFIED: This card is now a flex item with a fixed width
+                        card.className = 'bg-white p-6 rounded-xl shadow-lg border border-slate-100 flex flex-col w-80 md:w-96 flex-shrink-0';
+                        card.innerHTML = `
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-semibold text-dark">${feedback.name}</h4>
+                                <div class="flex">${stars}</div>
+                            </div>
+                            <p class="text-slate-600 flex-grow">"${feedback.message}"</p>
+                        `;
+                        if (feedbackList) feedbackList.appendChild(card);
+                    });
+                }
+            }, (error) => {
+                console.error("Error fetching feedback:", error);
+                if (loadingIndicator) {
+                    loadingIndicator.textContent = "Error loading feedback.";
+                    loadingIndicator.classList.add('text-red-500');
+                } else if (feedbackList) {
+                    feedbackList.innerHTML = '<p class="text-center text-red-500 w-full">Error loading feedback.</p>';
+                }
+            });
+        }
+
+
+        // --- Page Load Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Toggle ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (menuButton && mobileMenu) {
+                const navLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+
+                menuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // --- Scroll Animation Observer ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const targets = document.querySelectorAll('.animate-on-scroll');
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+            
+            // --- Back to Top Button Logic ---
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            if (backToTopButton) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        backToTopButton.classList.remove('opacity-0', 'invisible');
+                    } else {
+                        backToTopButton.classList.add('opacity-0', 'invisible');
+                    }
+                });
+            }
+
+            // --- Image Modal (Lightbox) Logic ---
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalClose = document.getElementById('modal-close');
+            const modalOverlay = document.getElementById('modal-overlay');
+
+            if (modal && modalImg && modalClose && modalOverlay) {
+                const openModal = (src) => {
+                    modalImg.src = src;
+                    modal.classList.remove('hidden', 'opacity-0', 'invisible');
+                };
+
+                const closeModal = () => {
+                    modal.classList.add('hidden', 'opacity-0', 'invisible');
+                };
+
+                galleryItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        const img = item.querySelector('img');
+                        if (img && img.src) {
+                            openModal(img.src);
+                        }
+                    });
+                });
+
+                modalClose.addEventListener('click', closeModal);
+                modalOverlay.addEventListener('click', closeModal);
+            }
+
+            // --- Initialize Interactive Forms ---
+            initializeContactForm();
+            // initializeFeedbackForm() is called by onAuthStateChanged
+        });
+
+    </script>
+</body>
+</html>
+
